@@ -1,6 +1,6 @@
 # Content license
 
-Copyright (c) 2026 meridian-gov
+Copyright (c) 2026 Giovanni Simonazzi
 
 The written content of this site (the articles in `_posts/` and the pages
 `index.md`, `about.md` and `404.md`) is licensed under the
