@@ -10,10 +10,14 @@ github_username: gsimonazzi
 # Google Tag Manager (loaded only in production builds)
 google_tag_manager: GTM-MNVNZCGN
 
+# Contact shown on the privacy policy page
+privacy_contact: "<a href=\"mailto:privacy@meridian.eu.com\">privacy@meridian.eu.com</a>"
+
 theme: minima
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 permalink: /:year/:month/:title/
 show_excerpts: true

@@ -19,6 +19,14 @@
 
     {%- include footer.html -%}
 
+    <div class="legal-links wrapper">
+      <a href="{{ '/privacy/' | relative_url }}">Privacy policy</a>
+      <span aria-hidden="true">·</span>
+      <a href="#" data-open-consent>Cookie settings</a>
+    </div>
+
+    {%- include consent-banner.html -%}
+
   </body>
 
 </html>
