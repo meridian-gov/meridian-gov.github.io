@@ -5,7 +5,6 @@ description: >-
 url: "https://meridian-gov.github.io"
 baseurl: ""
 author: Giovanni Simonazzi
-github_username: gsimonazzi
 
 # Google Tag Manager (loaded only in production builds)
 google_tag_manager: GTM-MNVNZCGN
