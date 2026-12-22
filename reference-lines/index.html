@@ -1,0 +1,32 @@
+---
+layout: default
+title: Reference lines
+description: The laws, standards and frameworks Meridian uses to measure AI governance, from the EU AI Act to NIST AI RMF and ISO/IEC 42001.
+permalink: /reference-lines/
+breadcrumbs: []
+---
+<header class="page-head">
+  <div class="wrap">
+    {% include breadcrumbs.html %}
+    <h1 style="margin-top:22px">Reference lines</h1>
+    <p class="page-head__lede">A meridian is a line you measure against. These are the laws, standards and frameworks Meridian uses as reference points, and what each one means for auditability.</p>
+  </div>
+</header>
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid--2">
+      {%- for f in site.data.frameworks %}
+      <article class="ref ref--full" id="{{ f.name | slugify }}">
+        <span class="ref__kind">{{ f.kind }} · {{ f.year }}</span>
+        <h2>{{ f.name }}</h2>
+        <div class="ref__issuer">{{ f.issuer }} · {{ f.reference }}</div>
+        <p>{{ f.summary }}</p>
+        <h3>Why it matters for auditability</h3>
+        <p>{{ f.audit }}</p>
+        <a class="ref__link" href="{{ f.url }}" rel="noopener">Official source <span class="visually-hidden">for {{ f.name }}</span>↗</a>
+      </article>
+      {%- endfor %}
+    </div>
+    <p class="meta" style="margin-top:32px">Summaries are for orientation only and are not legal advice. Always refer to the official text. Last reviewed {{ site.time | date: "%B %Y" }}.</p>
+  </div>
+</section>

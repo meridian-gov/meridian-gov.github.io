@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- assign t = site.data.topics | where: "slug", page.topic | first -%}
+{%- assign posts = site.posts | where: "topic", page.topic -%}
+<header class="page-head">
+  <div class="wrap">
+    {% include breadcrumbs.html %}
+    <span class="kicker kicker--{{ t.slug }}" style="margin-top:22px">Topic {{ t.number }}</span>
+    <h1>{{ t.name }}</h1>
+    <p class="page-head__lede">{{ t.description }}</p>
+  </div>
+</header>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Articles on {{ t.name | downcase }}</h2><span class="meta">{{ posts.size }} {% if posts.size == 1 %}article{% else %}articles{% endif %}</span></div>
+    {%- if posts.size > 0 %}
+    <div class="grid grid--3">
+      {%- for post in posts %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+    {%- else %}
+    <p class="empty">The first articles on {{ t.name | downcase }} are in preparation. Follow the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a> to get them as soon as they are published, or read the <a href="{{ '/journal/' | relative_url }}">latest from the Journal</a>.</p>
+    {%- endif %}
+  </div>
+</section>
+{{ content }}

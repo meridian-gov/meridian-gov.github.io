@@ -27,15 +27,18 @@ Spotted an error, a broken link or something worth discussing?
 ## About this repository
 
 This repository holds the source of the site.
-It is built with [Jekyll](https://jekyllrb.com/) and the [minima](https://github.com/jekyll/minima) theme,
+It is built with [Jekyll](https://jekyllrb.com/) using a custom, dependency-free theme,
 and published by [GitHub Pages](https://pages.github.com/).
+Pages ship with inlined CSS, system fonts and no render-blocking requests.
 
 ```
-_posts/      articles (Markdown, one file per post)
-about.md     About page
-index.md     home page
-_config.yml  site settings
-assets/      styles
+_posts/            articles (Markdown, one file per post; set `topic` and `description`)
+_data/             topics, reference frameworks and navigation
+_layouts/          home, post, page and topic templates
+_includes/         header, footer, cards, consent banner, analytics, styles (css/main.scss)
+journal/ topics/ reference-lines/   section pages
+assets/            icons and social sharing image
+tools/brand/       sources used to render the PNG brand assets
 ```
 
 To preview locally (needs Ruby and Bundler):

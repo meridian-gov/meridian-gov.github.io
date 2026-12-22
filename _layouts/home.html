@@ -1,0 +1,108 @@
+---
+layout: default
+---
+{%- assign featured = site.posts | first -%}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">{{ site.tagline }}</span>
+      <h1>Reference lines for trustworthy&nbsp;AI.</h1>
+      <p class="hero__lede">Meridian publishes evidence-based analysis on how AI systems are governed, audited and measured, for the people who have to make them accountable.</p>
+      <div class="hero__actions">
+        <a class="btn" href="{{ '/journal/' | relative_url }}">Read the Journal</a>
+        <a class="btn btn--ghost" href="{{ '/about/' | relative_url }}">About Meridian</a>
+      </div>
+    </div>
+    {%- if featured %}
+    <a class="feature" href="{{ featured.url | relative_url }}">
+      <div class="feature__label">Latest issue</div>
+      {%- assign ft = site.data.topics | where: "slug", featured.topic | first -%}
+      <span class="kicker{% if ft %} kicker--{{ ft.slug }}{% endif %}">{% if ft %}{{ ft.name }}{% else %}Editorial{% endif %}</span>
+      <h2>{{ featured.title | escape }}</h2>
+      {%- if featured.description %}<p>{{ featured.description | escape }}</p>{% endif %}
+      <div class="meta"><span><time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%-d %B %Y" }}</time></span><span>{% include reading-time.html content=featured.content %}</span></div>
+    </a>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="stats" aria-label="Meridian at a glance">
+  <div class="wrap">
+    <dl>
+      <div><dt>Articles published</dt><dd>{{ site.posts.size }}</dd></div>
+      <div><dt>Editorial topics</dt><dd>{{ site.data.topics.size }}</dd></div>
+      <div><dt>Frameworks tracked</dt><dd>{{ site.data.frameworks.size }}</dd></div>
+      <div><dt>Founded</dt><dd>{{ site.founded }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="topics-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="topics-title">Three coordinates</h2><a href="{{ '/topics/' | relative_url }}">All topics →</a></div>
+    <div class="grid grid--3">
+      {%- for t in site.data.topics %}
+      {%- assign count = site.posts | where: "topic", t.slug | size %}
+      <a class="pillar pillar--{{ t.slug }}" href="{{ '/topics/' | append: t.slug | append: '/' | relative_url }}">
+        <span class="pillar__num">{{ t.number }}</span>
+        <h3>{{ t.name }}</h3>
+        <p>{{ t.summary }}</p>
+        <span class="meta">{{ count }} {% if count == 1 %}article{% else %}articles{% endif %}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="latest-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head"><h2 id="latest-title">From the Journal</h2><a href="{{ '/journal/' | relative_url }}">Archive →</a></div>
+    {%- if site.posts.size > 1 %}
+    <div class="grid grid--3">
+      {%- for post in site.posts offset: 1 limit: 6 %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+    {%- else %}
+    <p class="empty">New analysis is in preparation. Start with the <a href="{{ featured.url | relative_url }}">latest issue</a>, and follow the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a> so you don't miss the next one.</p>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="ref-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="ref-title">Reference lines</h2><a href="{{ '/reference-lines/' | relative_url }}">All frameworks →</a></div>
+    <p class="meta" style="margin:-12px 0 24px;max-width:46em">The laws, standards and frameworks Meridian measures AI governance against.</p>
+    <div class="grid grid--4">
+      {%- assign refs = site.data.frameworks | where: "featured", true %}
+      {%- for f in refs %}
+      <article class="ref">
+        <span class="ref__kind">{{ f.kind }} · {{ f.year }}</span>
+        <h3>{{ f.name }}</h3>
+        <div class="ref__issuer">{{ f.issuer }}</div>
+        <p>{{ f.summary }}</p>
+        <a class="ref__link" href="{{ '/reference-lines/' | relative_url }}#{{ f.name | slugify }}">Why it matters <span class="visually-hidden">for {{ f.name }}</span>→</a>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="standards-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="standards-title">Editorial standards</h2><a href="{{ '/about/' | relative_url }}#editorial-standards">How we work →</a></div>
+    <div class="grid grid--3">
+      <div class="standard"><span class="standard__num">I.</span><h3>Evidence over opinion</h3><p>Claims are tied to sources: primary legal texts, published standards and reproducible analysis.</p></div>
+      <div class="standard"><span class="standard__num">II.</span><h3>Practical by design</h3><p>Every piece ends in something usable: a control, a checklist, a metric or a decision to make.</p></div>
+      <div class="standard"><span class="standard__num">III.</span><h3>Open and correctable</h3><p>Articles are free to reuse under CC BY 4.0, and corrections are welcome and published openly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="sub-title">
+  <div class="wrap">
+    <div>
+      <h2 id="sub-title">Follow Meridian</h2>
+      <p>New analysis on AI governance, auditability and analytics, delivered to your feed reader as soon as it is published.</p>
+    </div>
+    <a class="btn" href="{{ '/feed.xml' | relative_url }}">Subscribe via RSS</a>
+  </div>
+</section>

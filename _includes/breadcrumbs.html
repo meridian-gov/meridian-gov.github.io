@@ -1,0 +1,9 @@
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Home</a></li>
+    {%- for crumb in page.breadcrumbs %}
+    <li><a href="{{ crumb.url | relative_url }}">{{ crumb.title }}</a></li>
+    {%- endfor %}
+    <li aria-current="page">{{ page.crumb | default: page.title | escape }}</li>
+  </ol>
+</nav>

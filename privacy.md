@@ -1,7 +1,10 @@
 ---
 layout: page
 title: Privacy policy
+description: How Meridian handles personal data, cookies and analytics, and how to exercise your rights under the GDPR.
 permalink: /privacy/
+breadcrumbs: []
+lede: What is collected when you read Meridian, why, and how to change your choice at any time.
 ---
 
 *Last updated: 22 December 2026*

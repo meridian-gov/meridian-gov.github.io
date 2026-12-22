@@ -1,10 +1,16 @@
 title: Meridian
+tagline: Journal of AI governance, auditability & analytics
 description: >-
-  Notes on AI governance, auditability and analytics —
-  a reference line for building systems people can trust.
+  Meridian publishes evidence-based analysis on AI governance, auditability
+  and analytics: reference lines for building AI systems people can trust.
 url: "https://meridian-gov.github.io"
 baseurl: ""
+lang: en
 author: Giovanni Simonazzi
+logo: /assets/logo-512.png
+social:
+  name: Meridian
+founded: 2026
 
 # Google Tag Manager (loaded only in production builds)
 google_tag_manager: GTM-MNVNZCGN
@@ -12,23 +18,41 @@ google_tag_manager: GTM-MNVNZCGN
 # Contact shown on the privacy policy page
 privacy_contact: "<a href=\"mailto:privacy@meridian.eu.com\">privacy@meridian.eu.com</a>"
 
-theme: minima
+repository_url: https://github.com/meridian-gov/meridian-gov.github.io
+
+theme: null
+
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
 
 permalink: /:year/:month/:title/
-show_excerpts: true
 
-header_pages:
-  - about.md
+sass:
+  style: compressed
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og-default.png
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      section: /journal/
+      breadcrumbs:
+        - title: Journal
+          url: /journal/
 
 exclude:
   - README.md
   - CLAUDE.md
   - Gemfile
+  - Gemfile.lock
   - LICENSE
   - LICENSE-CONTENT.md
-  - Gemfile.lock
   - vendor
+  - tools

@@ -1,7 +1,24 @@
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','{{ site.google_tag_manager }}');</script>
+<!-- Google Tag Manager, deferred until the page has loaded or the visitor interacts -->
+<script>
+(function (w, d, id) {
+  var done = false;
+  function load() {
+    if (done) return;
+    done = true;
+    w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+    d.head.appendChild(s);
+  }
+  function idle() {
+    if ('requestIdleCallback' in w) { w.requestIdleCallback(load, { timeout: 2500 }); }
+    else { setTimeout(load, 1500); }
+  }
+  if (d.readyState === 'complete') { idle(); } else { w.addEventListener('load', idle); }
+  ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (e) {
+    w.addEventListener(e, load, { once: true, passive: true });
+  });
+})(window, document, '{{ site.google_tag_manager }}');
+</script>
 <!-- End Google Tag Manager -->

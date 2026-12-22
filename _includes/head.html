@@ -1,15 +1,33 @@
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- if jekyll.environment == 'production' and site.google_tag_manager -%}
     {%- include consent-default.html -%}
     {%- include gtm-head.html -%}
   {%- endif -%}
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- seo -%}
-  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  {%- capture styles -%}{% include css/main.scss %}{%- endcapture -%}
+  <style>{{ styles | scssify }}</style>
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e141b" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
   {%- feed_meta -%}
-  {%- if jekyll.environment == 'production' and site.google_analytics -%}
-    {%- include google-analytics.html -%}
+  {%- if page.breadcrumbs -%}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"{{ '/' | absolute_url }}"}
+    {%- for crumb in page.breadcrumbs -%}
+    ,{"@type":"ListItem","position":{{ forloop.index | plus: 1 }},"name":{{ crumb.title | jsonify }},"item":"{{ crumb.url | absolute_url }}"}
+    {%- endfor -%}
+    ,{"@type":"ListItem","position":{{ page.breadcrumbs.size | plus: 2 }},"name":{{ page.crumb | default: page.title | jsonify }},"item":"{{ page.url | absolute_url }}"}
+  ]}
+  </script>
+  {%- endif -%}
+  {%- if page.layout == 'home' -%}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":{{ site.title | jsonify }},"url":"{{ '/' | absolute_url }}","logo":"{{ site.logo | absolute_url }}","description":{{ site.description | strip | jsonify }},"foundingDate":"{{ site.founded }}"}
+  </script>
   {%- endif -%}
 </head>

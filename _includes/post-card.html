@@ -1,0 +1,6 @@
+<article class="card">
+  {% include topic-label.html slug=include.post.topic %}
+  <h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title | escape }}</a></h3>
+  {%- if include.post.description %}<p>{{ include.post.description | escape }}</p>{% endif %}
+  <div class="meta"><span><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%-d %b %Y" }}</time></span><span>{% include reading-time.html content=include.post.content %}</span></div>
+</article>

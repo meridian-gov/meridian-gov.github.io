@@ -1,0 +1,23 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span>{{ site.tagline }}</span>
+    <span class="topbar__edition">Edition · {{ site.time | date: "%B %Y" }}</span>
+  </div>
+</div>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+      {% include logo.html %}
+      <span class="brand__name">{{ site.title }}</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {%- for item in site.data.navigation -%}
+        {%- assign current = false -%}
+        {%- if page.url == item.url or page.section == item.url -%}{%- assign current = true -%}{%- endif -%}
+        <a href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- endfor -%}
+      <a class="btn" href="{{ '/feed.xml' | relative_url }}">Subscribe</a>
+    </nav>
+  </div>
+</header>

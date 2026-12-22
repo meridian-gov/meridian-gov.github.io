@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{%- assign t = site.data.topics | where: "slug", page.topic | first -%}
+<article>
+  <header class="article-head">
+    <div class="wrap">
+      {% include breadcrumbs.html %}
+      <div style="margin-top:22px">{% include topic-label.html slug=page.topic %}</div>
+      <h1>{{ page.title | escape }}</h1>
+      {%- if page.description %}<p class="article-head__dek">{{ page.description | escape }}</p>{% endif %}
+      <div class="byline">
+        <span>By <strong>{{ page.author | default: site.author }}</strong></span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+        <span>{% include reading-time.html content=content %}</span>
+      </div>
+    </div>
+  </header>
+  <div class="wrap prose-wrap">
+    <div class="prose prose--article">
+      {{ content }}
+    </div>
+    <footer class="article-foot">
+      <p>This article is licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: you may reuse it with credit to {{ site.title }}.
+      Spotted an error? <a href="{{ site.repository_url }}/issues">Send a correction</a>.</p>
+    </footer>
+    {%- if page.previous or page.next %}
+    <nav class="pager" aria-label="More articles">
+      <div>{% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>Previous</small><span>{{ page.previous.title | escape }}</span></a>{% endif %}</div>
+      <div class="pager__next">{% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>Next</small><span>{{ page.next.title | escape }}</span></a>{% endif %}</div>
+    </nav>
+    {%- endif %}
+  </div>
+</article>
+{%- assign more = site.posts | where_exp: "p", "p.url != page.url" -%}
+{%- if more.size > 0 %}
+<section class="section section--tint" aria-labelledby="more-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="more-title">More from the Journal</h2><a href="{{ '/journal/' | relative_url }}">All articles →</a></div>
+    <div class="grid grid--3">
+      {%- for post in more limit: 3 %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}

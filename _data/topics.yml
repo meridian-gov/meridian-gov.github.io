@@ -1,0 +1,21 @@
+- slug: governance
+  name: Governance
+  number: "01"
+  summary: Frameworks, regulation and policy, and how they become concrete controls.
+  description: >-
+    How organisations turn principles, regulation and policy into controls that
+    actually shape how AI systems are built, deployed and retired.
+- slug: auditability
+  name: Auditability
+  number: "02"
+  summary: Logging, lineage and documentation that hold up under review.
+  description: >-
+    The evidence trail behind an AI system: what was decided, by whom, on which
+    data, and whether an independent reviewer could reconstruct it.
+- slug: analytics
+  name: Analytics
+  number: "03"
+  summary: Metrics and monitoring that show whether AI behaves as intended.
+  description: >-
+    Measuring AI systems in production: performance, drift, fairness and the
+    indicators that tell you when governance is working, or not.

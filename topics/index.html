@@ -1,0 +1,29 @@
+---
+layout: default
+title: Topics
+description: Meridian's three editorial topics, governance, auditability and analytics, and the articles published on each.
+permalink: /topics/
+breadcrumbs: []
+---
+<header class="page-head">
+  <div class="wrap">
+    {% include breadcrumbs.html %}
+    <h1 style="margin-top:22px">Topics</h1>
+    <p class="page-head__lede">Meridian covers three coordinates of trustworthy AI. Each one is a lens on the same question: can you show that an AI system does what it should?</p>
+  </div>
+</header>
+<section class="section">
+  <div class="wrap">
+    <div class="grid grid--3">
+      {%- for t in site.data.topics %}
+      {%- assign count = site.posts | where: "topic", t.slug | size %}
+      <a class="pillar pillar--{{ t.slug }}" href="{{ '/topics/' | append: t.slug | append: '/' | relative_url }}">
+        <span class="pillar__num">{{ t.number }}</span>
+        <h2 style="font-size:1.8rem;margin:6px 0 10px">{{ t.name }}</h2>
+        <p>{{ t.description }}</p>
+        <span class="meta">{{ count }} {% if count == 1 %}article{% else %}articles{% endif %}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

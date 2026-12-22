@@ -1,0 +1,66 @@
+- name: EU AI Act
+  kind: Regulation
+  issuer: European Union
+  reference: Regulation (EU) 2024/1689
+  year: 2024
+  featured: true
+  url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+  summary: >-
+    The first comprehensive AI law. It classifies AI systems by risk, bans a set of
+    practices, and sets obligations for high-risk systems and general-purpose AI models.
+  audit: >-
+    High-risk systems need technical documentation, automatic event logging and human
+    oversight. Obligations apply in phases from 2025; check the official text for the
+    dates currently in force, as timelines can be amended.
+- name: NIST AI RMF
+  kind: Framework
+  issuer: U.S. National Institute of Standards and Technology
+  reference: AI RMF 1.0
+  year: 2023
+  featured: true
+  url: https://www.nist.gov/itl/ai-risk-management-framework
+  summary: >-
+    A voluntary framework for managing AI risk, organised around four functions:
+    Govern, Map, Measure and Manage. A Generative AI Profile followed in 2024.
+  audit: >-
+    The Measure and Manage functions describe how to track, document and respond to
+    risks over the system's lifecycle.
+- name: ISO/IEC 42001
+  kind: Standard
+  issuer: ISO / IEC
+  reference: ISO/IEC 42001:2023
+  year: 2023
+  featured: true
+  url: https://www.iso.org/standard/81230.html
+  summary: >-
+    The international standard for an AI management system: policies, roles,
+    risk assessment and continual improvement. Organisations can be certified against it.
+  audit: >-
+    Being certifiable, it gives auditors a common checklist and gives organisations
+    evidence they can show to customers and regulators.
+- name: OECD AI Principles
+  kind: Principles
+  issuer: OECD
+  reference: OECD Recommendation on AI
+  year: 2019
+  featured: true
+  url: https://oecd.ai/en/ai-principles
+  summary: >-
+    The first intergovernmental standard on AI, adopted in 2019 and updated in 2024.
+    It promotes AI that is innovative, trustworthy and respects human rights.
+  audit: >-
+    Transparency, robustness and accountability are named principles, and many national
+    policies build on them.
+- name: GDPR
+  kind: Regulation
+  issuer: European Union
+  reference: Regulation (EU) 2016/679
+  year: 2016
+  featured: false
+  url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  summary: >-
+    The EU data protection law, applicable since May 2018. It governs personal data
+    used to train and run AI systems.
+  audit: >-
+    Article 22 restricts decisions based solely on automated processing, and Article 35
+    requires data protection impact assessments for high-risk processing.

@@ -1,0 +1,42 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+          {% include logo.html %}
+          <span class="brand__name">{{ site.title }}</span>
+        </a>
+        <p style="margin-top:14px">{{ site.description }}</p>
+      </div>
+      <div>
+        <h2>Read</h2>
+        <ul>
+          <li><a href="{{ '/journal/' | relative_url }}">Journal</a></li>
+          {%- for t in site.data.topics %}
+          <li><a href="{{ '/topics/' | append: t.slug | append: '/' | relative_url }}">{{ t.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>Meridian</h2>
+        <ul>
+          <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+          <li><a href="{{ '/reference-lines/' | relative_url }}">Reference lines</a></li>
+          <li><a href="{{ '/privacy/' | relative_url }}">Privacy policy</a></li>
+          <li><button type="button" class="linklike" data-open-consent>Cookie settings</button></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Follow</h2>
+        <ul>
+          <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+          <li><a href="{{ site.repository_url }}/issues">Send a correction</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© {{ site.time | date: "%Y" }} {{ site.title }} · Edited by {{ site.author }}</span>
+      <span>Articles <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Code <a href="{{ site.repository_url }}/blob/main/LICENSE">MIT</a></span>
+    </div>
+  </div>
+</footer>

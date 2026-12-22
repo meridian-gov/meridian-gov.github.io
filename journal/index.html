@@ -1,0 +1,27 @@
+---
+layout: default
+title: Journal
+description: Every article published by Meridian on AI governance, auditability and analytics, newest first.
+permalink: /journal/
+breadcrumbs: []
+---
+<header class="page-head">
+  <div class="wrap">
+    {% include breadcrumbs.html %}
+    <h1 style="margin-top:22px">The Journal</h1>
+    <p class="page-head__lede">Analysis, explainers and field notes on AI governance, auditability and analytics, newest first.</p>
+  </div>
+</header>
+<section class="section">
+  <div class="wrap">
+    {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+    {%- for y in years %}
+    <div class="year">
+      <h2>{{ y.name }}</h2>
+      <div class="grid grid--3">
+        {%- for post in y.items %}{% include post-card.html post=post %}{% endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>

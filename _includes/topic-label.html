@@ -1,0 +1,2 @@
+{%- assign t = site.data.topics | where: "slug", include.slug | first -%}
+{%- if t -%}<a class="kicker kicker--{{ t.slug }}" href="{{ '/topics/' | append: t.slug | append: '/' | relative_url }}">{{ t.name }}</a>{%- else -%}<span class="kicker">Editorial</span>{%- endif -%}
