@@ -1,0 +1,25 @@
+title: Meridian
+description: >-
+  Notes on AI governance, auditability and analytics —
+  a reference line for building systems people can trust.
+url: "https://meridian-gov.github.io"
+baseurl: ""
+github_username: gsimonazzi
+
+theme: minima
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+permalink: /:year/:month/:title/
+show_excerpts: true
+
+header_pages:
+  - about.md
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
