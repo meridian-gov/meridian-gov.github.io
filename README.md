@@ -45,3 +45,8 @@ bundle install
 bundle exec jekyll serve
 # open http://localhost:4000/
 ```
+
+## License
+
+- **Articles and pages**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse them freely with credit. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+- **Code and configuration**: [MIT](LICENSE).

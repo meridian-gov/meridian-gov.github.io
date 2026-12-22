@@ -21,5 +21,7 @@ exclude:
   - README.md
   - CLAUDE.md
   - Gemfile
+  - LICENSE
+  - LICENSE-CONTENT.md
   - Gemfile.lock
   - vendor
