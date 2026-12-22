@@ -4,6 +4,7 @@ description: >-
   a reference line for building systems people can trust.
 url: "https://meridian-gov.github.io"
 baseurl: ""
+author: Giovanni Simonazzi
 github_username: gsimonazzi
 
 theme: minima
